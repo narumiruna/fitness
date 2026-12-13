@@ -154,9 +154,10 @@ origin. Manual GitHub deployment requires the `POSTGRES_PASSWORD` secret and
 not configure a GitHub variable. No values are created by this migration.
 
 Use an HTTPS reverse proxy to reach port 8783 and restrict direct HTTP access with
-the host firewall. Port 8783 remains published on all host interfaces; PostgreSQL
-port 5432 remains loopback-only. Cookies are shared across ports for the same host;
-use a separate browser profile for manual development checks.
+the host firewall. Port 8783 remains published on all host interfaces. The app
+connects to PostgreSQL at `db:5432` on the Compose network. Compose does not
+publish a database port on the host. Cookies are shared across ports for the same
+host; use a separate browser profile for manual development checks.
 
 Never use production Compose for a test. To check an image, build a distinct test
 tag `fitness-logging-test:local` and use `npm run test:logging:docker`. It creates
